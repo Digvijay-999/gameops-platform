@@ -11,6 +11,11 @@ app.get("/api/v1/health" , (req,res) => {
         message:"Backend is running successfully",
     });
 });
+const userRoutes = require("./routes/userRoutes");
+
+// after middleware
+app.use("/api/v1/users", userRoutes);
+
 
 app.listen(PORT,()=>{
     console.log(`server running on http://localhost:${PORT}`);
